@@ -15,11 +15,13 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { HttpError } from "../api/createHttpClient.js";
 import { useAuth } from "../auth/AuthContext.js";
+import { useNotifier } from "../notifications/NotifierContext.js";
 import { pageRoutes } from "../routes.js";
 
 const LoginPage = () => {
   const { t } = useTranslation();
   const { logIn } = useAuth();
+  const notifier = useNotifier();
   const navigate = useNavigate();
   const location = useLocation();
   const form = useForm({
@@ -35,7 +37,7 @@ const LoginPage = () => {
         form.setErrors({ username: true, password: t("login.invalidCredentials") });
         return;
       }
-      form.setErrors({ password: t("errors.network") });
+      notifier.error();
     }
   };
 

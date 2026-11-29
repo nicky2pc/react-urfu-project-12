@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 import { HttpError } from "../api/createHttpClient.js";
 import { useAuth } from "../auth/AuthContext.js";
+import { useNotifier } from "../notifications/NotifierContext.js";
 import { pageRoutes } from "../routes.js";
 
 const required = (message, validator) => (value, values) =>
@@ -13,6 +14,7 @@ const required = (message, validator) => (value, values) =>
 const SignupPage = () => {
   const { t } = useTranslation();
   const { signUp } = useAuth();
+  const notifier = useNotifier();
   const navigate = useNavigate();
   const form = useForm({
     initialValues: { username: "", password: "", confirmPassword: "" },
@@ -39,7 +41,7 @@ const SignupPage = () => {
         form.setErrors({ username: t("signup.userExists") });
         return;
       }
-      form.setErrors({ confirmPassword: t("errors.network") });
+      notifier.error();
     }
   };
 

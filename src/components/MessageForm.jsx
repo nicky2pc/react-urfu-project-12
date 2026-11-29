@@ -5,10 +5,12 @@ import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext.js";
 import { useChatApi } from "../chat/ChatContext.js";
+import { useNotifier } from "../notifications/NotifierContext.js";
 
 const MessageForm = ({ channelId }) => {
   const { t } = useTranslation();
   const { sendMessage } = useChatApi();
+  const notifier = useNotifier();
   const { user } = useAuth();
   const inputRef = useRef(null);
   const form = useForm({ initialValues: { body: "" } });
@@ -24,7 +26,7 @@ const MessageForm = ({ channelId }) => {
       await sendMessage({ body: body.trim(), channelId, username: user.username });
       form.reset();
     } catch {
-      form.setErrors({ body: t("errors.network") });
+      notifier.error();
     }
   };
 

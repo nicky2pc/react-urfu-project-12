@@ -3,11 +3,13 @@ import { useForm } from "@mantine/form";
 import { useTranslation } from "react-i18next";
 
 import { useChannels } from "../../chat/ChatContext.js";
+import { useNotifier } from "../../notifications/NotifierContext.js";
 import validateChannelName from "./validateChannelName.js";
 
 const ChannelNameForm = ({ initialName = "", onSubmit, onCancel }) => {
   const { t } = useTranslation();
   const { data: channels } = useChannels();
+  const notifier = useNotifier();
   const form = useForm({
     initialValues: { name: initialName },
     validate: { name: validateChannelName(channels, t) },
@@ -18,7 +20,7 @@ const ChannelNameForm = ({ initialName = "", onSubmit, onCancel }) => {
     try {
       await onSubmit(name.trim());
     } catch {
-      form.setErrors({ name: t("errors.network") });
+      notifier.error();
     }
   };
 

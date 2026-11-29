@@ -57,6 +57,11 @@ const ru = {
       passwordsMatch: "Пароли должны совпадать",
       unique: "Должно быть уникальным",
     },
+    notifications: {
+      channelCreated: "Канал создан",
+      channelRenamed: "Канал переименован",
+      channelRemoved: "Канал удалён",
+    },
     errors: {
       network: "Ошибка соединения",
     },

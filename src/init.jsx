@@ -14,6 +14,8 @@ import createUiStore from "./chat/createUiStore.js";
 import subscribeToSocket from "./chat/subscribeToSocket.js";
 import App from "./components/App.jsx";
 import resources from "./locales/index.js";
+import createNotifier from "./notifications/createNotifier.js";
+import { NotifierContext } from "./notifications/NotifierContext.js";
 
 const isUnauthorized = (error) => error instanceof HttpError && error.status === 401;
 
@@ -26,6 +28,7 @@ const init = async (socket) => {
     interpolation: { escapeValue: false },
   });
 
+  const notifier = createNotifier(i18n);
   const authStore = createAuthStore();
   const http = createHttpClient(() => authStore.getState().user?.token);
   const authApi = createAuthApi(authStore, http);
@@ -34,7 +37,9 @@ const init = async (socket) => {
       onError: (error) => {
         if (isUnauthorized(error)) {
           authApi.logOut();
+          return;
         }
+        notifier.error();
       },
     }),
     defaultOptions: {
@@ -54,14 +59,16 @@ const init = async (socket) => {
   const uiStore = createUiStore();
   const events = createChatEvents(cache, uiStore);
   const chat = { api: createChatApi(http, events), uiStore };
-  subscribeToSocket(socket, events, cache);
+  subscribeToSocket(socket, { events, cache, notifier });
 
   return (
     <I18nextProvider i18n={i18n}>
       <QueryClientProvider client={queryClient}>
         <AuthContext.Provider value={authApi}>
           <ChatContext.Provider value={chat}>
-            <App />
+            <NotifierContext.Provider value={notifier}>
+              <App />
+            </NotifierContext.Provider>
           </ChatContext.Provider>
         </AuthContext.Provider>
       </QueryClientProvider>
