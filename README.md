@@ -1,6 +1,7 @@
 # Чат (Slack)
 
 [![hexlet-check](https://github.com/nicky2pc/react-urfu-project-12/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/nicky2pc/react-urfu-project-12/actions)
+[![check](https://github.com/nicky2pc/react-urfu-project-12/actions/workflows/check.yml/badge.svg)](https://github.com/nicky2pc/react-urfu-project-12/actions/workflows/check.yml)
 
 Напишите real-time приложение на React, используя AJAX, REST, websockets, React (с хуками) + Zustand + TanStack Query + @mantine/form
 
@@ -10,20 +11,25 @@
 
 ## Стек
 
-- JavaScript
+- JavaScript, React, Vite
+- Сервер: [@hexlet/chat-server](https://www.npmjs.com/package/@hexlet/chat-server)
 
 ## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
 
 ```bash
 git clone https://github.com/nicky2pc/react-urfu-project-12.git
 cd react-urfu-project-12
+make install
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+make develop  # сервер на :5001 и Vite на :5002 с прокси к нему
+make build    # сборка в dist
+make start    # сервер раздаёт dist и API на :5001
+make lint     # oxlint и oxfmt
+```
 
 ---
 
