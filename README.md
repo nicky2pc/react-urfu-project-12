@@ -24,6 +24,8 @@ cd react-urfu-project-12
 make install
 ```
 
+Сбор ошибок: задайте `VITE_SENTRY_DSN` (пример в `.env.example`) в окружении сборки, например в `.env.local` или в переменных сервиса на Render.
+
 ## Использование
 
 ```bash
