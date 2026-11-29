@@ -11,9 +11,17 @@
 Приложение: https://react-urfu-project-12-ohrn.onrender.com
 
 
+## Возможности
+
+- Регистрация и вход по JWT, защищённая страница чата
+- Каналы: переключение, создание, переименование и удаление, сообщения в реальном времени через Socket.IO
+- Уведомления об ошибках сети и действиях с каналами, фильтр нецензурных слов
+- Интерфейс на русском через i18next, ошибки продакшена уходят в Sentry
+
 ## Стек
 
-- JavaScript, React, Vite
+- JavaScript, React, Vite, Mantine
+- Zustand, TanStack Query, React Router, i18next, Socket.IO
 - Сервер: [@hexlet/chat-server](https://www.npmjs.com/package/@hexlet/chat-server)
 
 ## Установка

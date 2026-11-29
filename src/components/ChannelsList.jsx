@@ -34,7 +34,8 @@ const ChannelButton = ({ channel, active }) => {
       <Menu position="bottom-end">
         <Menu.Target>
           <Button variant={variant} px="xs">
-            ▾<VisuallyHidden>{t("chat.manageChannel")}</VisuallyHidden>
+            <span aria-hidden="true">▾</span>
+            <VisuallyHidden>{t("chat.manageChannel")}</VisuallyHidden>
           </Button>
         </Menu.Target>
         <Menu.Dropdown>

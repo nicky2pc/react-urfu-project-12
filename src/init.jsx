@@ -45,7 +45,9 @@ const init = async (socket) => {
     }),
     defaultOptions: {
       queries: {
-        retry: (failureCount, error) => !isUnauthorized(error) && failureCount < 3,
+        // Ошибку сети пользователь видит сразу, а данные перезапрашиваются,
+        // когда сокет снова подключится.
+        retry: false,
       },
     },
   });

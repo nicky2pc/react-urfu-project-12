@@ -52,13 +52,11 @@ const LoginPage = () => {
             <TextInput
               label={t("login.username")}
               autoComplete="username"
-              required
               {...form.getInputProps("username")}
             />
             <PasswordInput
               label={t("login.password")}
               autoComplete="current-password"
-              required
               {...form.getInputProps("password")}
             />
             <Button type="submit" fullWidth loading={form.submitting}>
