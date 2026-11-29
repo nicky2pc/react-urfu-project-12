@@ -6,17 +6,17 @@ import createAuthApi from "./auth/createAuthApi.js";
 import createAuthStore from "./auth/createAuthStore.js";
 import { ChatContext } from "./chat/ChatContext.js";
 import createChatApi from "./chat/createChatApi.js";
+import createChatCache from "./chat/createChatCache.js";
 import createUiStore from "./chat/createUiStore.js";
+import subscribeToSocket from "./chat/subscribeToSocket.js";
 import App from "./components/App.jsx";
 
 const isUnauthorized = (error) => error instanceof HttpError && error.status === 401;
 
-const init = async () => {
+const init = async (socket) => {
   const authStore = createAuthStore();
   const http = createHttpClient(() => authStore.getState().user?.token);
   const authApi = createAuthApi(authStore, http);
-  const chat = { api: createChatApi(http), uiStore: createUiStore() };
-
   const queryClient = new QueryClient({
     queryCache: new QueryCache({
       onError: (error) => {
@@ -31,6 +31,10 @@ const init = async () => {
       },
     },
   });
+
+  const cache = createChatCache(queryClient);
+  const chat = { api: createChatApi(http, cache), uiStore: createUiStore() };
+  subscribeToSocket(socket, cache);
 
   return (
     <QueryClientProvider client={queryClient}>

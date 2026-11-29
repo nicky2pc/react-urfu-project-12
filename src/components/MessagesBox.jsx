@@ -32,7 +32,7 @@ const MessagesBox = () => {
         </Stack>
       </ScrollArea>
       <Box p="md">
-        <MessageForm />
+        <MessageForm channelId={channel?.id} />
       </Box>
     </Stack>
   );
