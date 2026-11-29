@@ -1,6 +1,6 @@
-const subscribeToSocket = (socket, cache) => {
+const subscribeToSocket = (socket, events, cache) => {
   socket.on("connect", cache.refresh);
-  socket.on("newMessage", cache.addMessage);
+  Object.entries(events).forEach(([name, handler]) => socket.on(name, handler));
 };
 
 export default subscribeToSocket;

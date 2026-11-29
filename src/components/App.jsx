@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import "@mantine/core/styles.css";
 
+import ChannelModal from "./modals/ChannelModal.jsx";
 import PrivateRoute from "./PrivateRoute.jsx";
 import ChatPage from "../pages/ChatPage.jsx";
 import LoginPage from "../pages/LoginPage.jsx";
@@ -25,6 +26,7 @@ const App = () => (
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
+    <ChannelModal />
   </MantineProvider>
 );
 

@@ -8,5 +8,6 @@ export const pageRoutes = {
 export const apiRoutes = {
   login: () => `${apiPath}/login`,
   channels: () => `${apiPath}/channels`,
+  channel: (id) => `${apiPath}/channels/${id}`,
   messages: () => `${apiPath}/messages`,
 };

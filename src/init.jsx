@@ -7,6 +7,7 @@ import createAuthStore from "./auth/createAuthStore.js";
 import { ChatContext } from "./chat/ChatContext.js";
 import createChatApi from "./chat/createChatApi.js";
 import createChatCache from "./chat/createChatCache.js";
+import createChatEvents from "./chat/createChatEvents.js";
 import createUiStore from "./chat/createUiStore.js";
 import subscribeToSocket from "./chat/subscribeToSocket.js";
 import App from "./components/App.jsx";
@@ -33,8 +34,10 @@ const init = async (socket) => {
   });
 
   const cache = createChatCache(queryClient);
-  const chat = { api: createChatApi(http, cache), uiStore: createUiStore() };
-  subscribeToSocket(socket, cache);
+  const uiStore = createUiStore();
+  const events = createChatEvents(cache, uiStore);
+  const chat = { api: createChatApi(http, events), uiStore };
+  subscribeToSocket(socket, events, cache);
 
   return (
     <QueryClientProvider client={queryClient}>
