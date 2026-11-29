@@ -1,4 +1,5 @@
 import { Modal } from "@mantine/core";
+import { useTranslation } from "react-i18next";
 
 import { useUiStore } from "../../chat/ChatContext.js";
 import AddChannel from "./AddChannel.jsx";
@@ -6,19 +7,25 @@ import RemoveChannel from "./RemoveChannel.jsx";
 import RenameChannel from "./RenameChannel.jsx";
 
 const modals = {
-  adding: { title: "Добавить канал", Component: AddChannel },
-  renaming: { title: "Переименовать канал", Component: RenameChannel },
-  removing: { title: "Удалить канал", Component: RemoveChannel },
+  adding: AddChannel,
+  renaming: RenameChannel,
+  removing: RemoveChannel,
 };
 
 const ChannelModal = () => {
+  const { t } = useTranslation();
   const modal = useUiStore((state) => state.modal);
   const closeModal = useUiStore((state) => state.closeModal);
-  const current = modals[modal.type];
+  const Content = modals[modal.type];
 
   return (
-    <Modal opened={modal.opened} onClose={closeModal} title={current?.title} centered>
-      {current && <current.Component channelId={modal.channelId} onClose={closeModal} />}
+    <Modal
+      opened={modal.opened}
+      onClose={closeModal}
+      title={modal.type && t(`modals.${modal.type}`)}
+      centered
+    >
+      {Content && <Content channelId={modal.channelId} onClose={closeModal} />}
     </Modal>
   );
 };

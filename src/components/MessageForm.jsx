@@ -1,11 +1,13 @@
 import { Button, Group, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 import { useAuth } from "../auth/AuthContext.js";
 import { useChatApi } from "../chat/ChatContext.js";
 
 const MessageForm = ({ channelId }) => {
+  const { t } = useTranslation();
   const { sendMessage } = useChatApi();
   const { user } = useAuth();
   const inputRef = useRef(null);
@@ -22,7 +24,7 @@ const MessageForm = ({ channelId }) => {
       await sendMessage({ body: body.trim(), channelId, username: user.username });
       form.reset();
     } catch {
-      form.setErrors({ body: "Ошибка соединения" });
+      form.setErrors({ body: t("errors.network") });
     }
   };
 
@@ -32,13 +34,13 @@ const MessageForm = ({ channelId }) => {
         <TextInput
           ref={inputRef}
           flex={1}
-          aria-label="Новое сообщение"
-          placeholder="Введите сообщение..."
+          aria-label={t("chat.newMessage")}
+          placeholder={t("chat.messagePlaceholder")}
           autoComplete="off"
           {...form.getInputProps("body")}
         />
         <Button type="submit" loading={form.submitting} disabled={form.values.body.trim() === ""}>
-          Отправить
+          {t("chat.send")}
         </Button>
       </Group>
     </form>

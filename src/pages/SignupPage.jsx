@@ -1,23 +1,31 @@
 import { Button, Container, Paper, PasswordInput, Stack, TextInput, Title } from "@mantine/core";
 import { hasLength, isNotEmpty, matchesField, useForm } from "@mantine/form";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { HttpError } from "../api/createHttpClient.js";
 import { useAuth } from "../auth/AuthContext.js";
 import { pageRoutes } from "../routes.js";
 
-const required = (validator) => (value, values) =>
-  isNotEmpty("Обязательное поле")(value) ?? validator(value, values);
+const required = (message, validator) => (value, values) =>
+  isNotEmpty(message)(value) ?? validator(value, values);
 
 const SignupPage = () => {
+  const { t } = useTranslation();
   const { signUp } = useAuth();
   const navigate = useNavigate();
   const form = useForm({
     initialValues: { username: "", password: "", confirmPassword: "" },
     validate: {
-      username: required(hasLength({ min: 3, max: 20 }, "От 3 до 20 символов")),
-      password: required(hasLength({ min: 6 }, "Не менее 6 символов")),
-      confirmPassword: matchesField("password", "Пароли должны совпадать"),
+      username: required(
+        t("validation.required"),
+        hasLength({ min: 3, max: 20 }, t("validation.length")),
+      ),
+      password: required(
+        t("validation.required"),
+        hasLength({ min: 6 }, t("validation.passwordLength")),
+      ),
+      confirmPassword: matchesField("password", t("validation.passwordsMatch")),
     },
     validateInputOnChange: true,
   });
@@ -28,10 +36,10 @@ const SignupPage = () => {
       navigate(pageRoutes.root(), { replace: true });
     } catch (error) {
       if (error instanceof HttpError && error.status === 409) {
-        form.setErrors({ username: "Такой пользователь уже существует" });
+        form.setErrors({ username: t("signup.userExists") });
         return;
       }
-      form.setErrors({ confirmPassword: "Ошибка соединения" });
+      form.setErrors({ confirmPassword: t("errors.network") });
     }
   };
 
@@ -41,25 +49,25 @@ const SignupPage = () => {
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack>
             <Title order={2} ta="center">
-              Регистрация
+              {t("signup.title")}
             </Title>
             <TextInput
-              label="Имя пользователя"
+              label={t("signup.username")}
               autoComplete="username"
               {...form.getInputProps("username")}
             />
             <PasswordInput
-              label="Пароль"
+              label={t("signup.password")}
               autoComplete="new-password"
               {...form.getInputProps("password")}
             />
             <PasswordInput
-              label="Подтвердите пароль"
+              label={t("signup.confirmPassword")}
               autoComplete="new-password"
               {...form.getInputProps("confirmPassword")}
             />
             <Button type="submit" fullWidth loading={form.submitting}>
-              Зарегистрироваться
+              {t("signup.submit")}
             </Button>
           </Stack>
         </form>

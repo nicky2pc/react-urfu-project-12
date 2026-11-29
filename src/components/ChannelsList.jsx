@@ -1,8 +1,11 @@
 import { Button, Group, Menu, ScrollArea, Stack, Text, VisuallyHidden } from "@mantine/core";
 
+import { useTranslation } from "react-i18next";
+
 import { useChannels, useCurrentChannel, useUiStore } from "../chat/ChatContext.js";
 
 const ChannelButton = ({ channel, active }) => {
+  const { t } = useTranslation();
   const setCurrentChannel = useUiStore((state) => state.setCurrentChannel);
   const openModal = useUiStore((state) => state.openModal);
   const variant = active ? "filled" : "subtle";
@@ -15,7 +18,9 @@ const ChannelButton = ({ channel, active }) => {
       miw={0}
       onClick={() => setCurrentChannel(channel.id)}
     >
-      <Text truncate inherit>{`# ${channel.name}`}</Text>
+      <Text truncate inherit>
+        {t("chat.channelName", { name: channel.name })}
+      </Text>
     </Button>
   );
 
@@ -29,12 +34,16 @@ const ChannelButton = ({ channel, active }) => {
       <Menu position="bottom-end">
         <Menu.Target>
           <Button variant={variant} px="xs">
-            ▾<VisuallyHidden>Управление каналом</VisuallyHidden>
+            ▾<VisuallyHidden>{t("chat.manageChannel")}</VisuallyHidden>
           </Button>
         </Menu.Target>
         <Menu.Dropdown>
-          <Menu.Item onClick={() => openModal("removing", channel.id)}>Удалить</Menu.Item>
-          <Menu.Item onClick={() => openModal("renaming", channel.id)}>Переименовать</Menu.Item>
+          <Menu.Item onClick={() => openModal("removing", channel.id)}>
+            {t("chat.removeChannel")}
+          </Menu.Item>
+          <Menu.Item onClick={() => openModal("renaming", channel.id)}>
+            {t("chat.renameChannel")}
+          </Menu.Item>
         </Menu.Dropdown>
       </Menu>
     </Button.Group>
@@ -42,6 +51,7 @@ const ChannelButton = ({ channel, active }) => {
 };
 
 const ChannelsList = () => {
+  const { t } = useTranslation();
   const { data: channels } = useChannels();
   const currentChannel = useCurrentChannel();
   const openModal = useUiStore((state) => state.openModal);
@@ -49,9 +59,9 @@ const ChannelsList = () => {
   return (
     <Stack gap="xs" h="100%">
       <Group justify="space-between" px="sm">
-        <Text fw={700}>Каналы</Text>
+        <Text fw={700}>{t("chat.channels")}</Text>
         <Button variant="subtle" size="compact-md" onClick={() => openModal("adding")}>
-          +
+          {t("chat.addChannel")}
         </Button>
       </Group>
       <ScrollArea flex={1}>

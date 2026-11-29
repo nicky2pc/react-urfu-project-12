@@ -1,4 +1,6 @@
 import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import i18next from "i18next";
+import { I18nextProvider, initReactI18next } from "react-i18next";
 
 import createHttpClient, { HttpError } from "./api/createHttpClient.js";
 import { AuthContext } from "./auth/AuthContext.js";
@@ -11,10 +13,19 @@ import createChatEvents from "./chat/createChatEvents.js";
 import createUiStore from "./chat/createUiStore.js";
 import subscribeToSocket from "./chat/subscribeToSocket.js";
 import App from "./components/App.jsx";
+import resources from "./locales/index.js";
 
 const isUnauthorized = (error) => error instanceof HttpError && error.status === 401;
 
 const init = async (socket) => {
+  const i18n = i18next.createInstance();
+  await i18n.use(initReactI18next).init({
+    resources,
+    lng: "ru",
+    fallbackLng: "ru",
+    interpolation: { escapeValue: false },
+  });
+
   const authStore = createAuthStore();
   const http = createHttpClient(() => authStore.getState().user?.token);
   const authApi = createAuthApi(authStore, http);
@@ -46,13 +57,15 @@ const init = async (socket) => {
   subscribeToSocket(socket, events, cache);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthContext.Provider value={authApi}>
-        <ChatContext.Provider value={chat}>
-          <App />
-        </ChatContext.Provider>
-      </AuthContext.Provider>
-    </QueryClientProvider>
+    <I18nextProvider i18n={i18n}>
+      <QueryClientProvider client={queryClient}>
+        <AuthContext.Provider value={authApi}>
+          <ChatContext.Provider value={chat}>
+            <App />
+          </ChatContext.Provider>
+        </AuthContext.Provider>
+      </QueryClientProvider>
+    </I18nextProvider>
   );
 };
 

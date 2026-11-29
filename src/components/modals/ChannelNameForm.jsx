@@ -1,14 +1,16 @@
 import { Button, Group, Stack, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
+import { useTranslation } from "react-i18next";
 
 import { useChannels } from "../../chat/ChatContext.js";
 import validateChannelName from "./validateChannelName.js";
 
 const ChannelNameForm = ({ initialName = "", onSubmit, onCancel }) => {
+  const { t } = useTranslation();
   const { data: channels } = useChannels();
   const form = useForm({
     initialValues: { name: initialName },
-    validate: { name: validateChannelName(channels) },
+    validate: { name: validateChannelName(channels, t) },
     validateInputOnChange: true,
   });
 
@@ -16,7 +18,7 @@ const ChannelNameForm = ({ initialName = "", onSubmit, onCancel }) => {
     try {
       await onSubmit(name.trim());
     } catch {
-      form.setErrors({ name: "Ошибка соединения" });
+      form.setErrors({ name: t("errors.network") });
     }
   };
 
@@ -24,17 +26,17 @@ const ChannelNameForm = ({ initialName = "", onSubmit, onCancel }) => {
     <form onSubmit={form.onSubmit(handleSubmit)}>
       <Stack>
         <TextInput
-          label="Имя канала"
+          label={t("modals.channelName")}
           autoComplete="off"
           data-autofocus
           {...form.getInputProps("name")}
         />
         <Group justify="flex-end">
           <Button variant="default" onClick={onCancel} disabled={form.submitting}>
-            Отменить
+            {t("modals.cancel")}
           </Button>
           <Button type="submit" loading={form.submitting}>
-            Отправить
+            {t("modals.submit")}
           </Button>
         </Group>
       </Stack>

@@ -10,6 +10,7 @@ import {
   Title,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { HttpError } from "../api/createHttpClient.js";
@@ -17,6 +18,7 @@ import { useAuth } from "../auth/AuthContext.js";
 import { pageRoutes } from "../routes.js";
 
 const LoginPage = () => {
+  const { t } = useTranslation();
   const { logIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -30,10 +32,10 @@ const LoginPage = () => {
       navigate(location.state?.from?.pathname ?? pageRoutes.root(), { replace: true });
     } catch (error) {
       if (error instanceof HttpError && error.status === 401) {
-        form.setErrors({ username: true, password: "Неверные имя пользователя или пароль" });
+        form.setErrors({ username: true, password: t("login.invalidCredentials") });
         return;
       }
-      form.setErrors({ password: "Ошибка соединения" });
+      form.setErrors({ password: t("errors.network") });
     }
   };
 
@@ -43,27 +45,27 @@ const LoginPage = () => {
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack>
             <Title order={2} ta="center">
-              Войти
+              {t("login.title")}
             </Title>
             <TextInput
-              label="Ваш ник"
+              label={t("login.username")}
               autoComplete="username"
               required
               {...form.getInputProps("username")}
             />
             <PasswordInput
-              label="Пароль"
+              label={t("login.password")}
               autoComplete="current-password"
               required
               {...form.getInputProps("password")}
             />
             <Button type="submit" fullWidth loading={form.submitting}>
-              Войти
+              {t("login.submit")}
             </Button>
             <Text ta="center" size="sm">
-              Нет аккаунта?{" "}
+              {t("login.noAccount")}{" "}
               <Anchor component={Link} to={pageRoutes.signup()}>
-                Регистрация
+                {t("login.signupLink")}
               </Anchor>
             </Text>
           </Stack>
