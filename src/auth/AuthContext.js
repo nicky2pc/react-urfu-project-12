@@ -4,7 +4,7 @@ import { useStore } from "zustand";
 export const AuthContext = createContext(null);
 
 export const useAuth = () => {
-  const { store, logIn, logOut } = useContext(AuthContext);
+  const { store, logIn, signUp, logOut } = useContext(AuthContext);
   const user = useStore(store, (state) => state.user);
-  return { user, logIn, logOut };
+  return { user, logIn, signUp, logOut };
 };

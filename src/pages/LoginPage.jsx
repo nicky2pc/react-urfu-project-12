@@ -1,6 +1,16 @@
-import { Button, Container, Paper, PasswordInput, Stack, TextInput, Title } from "@mantine/core";
+import {
+  Anchor,
+  Button,
+  Container,
+  Paper,
+  PasswordInput,
+  Stack,
+  Text,
+  TextInput,
+  Title,
+} from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { HttpError } from "../api/createHttpClient.js";
 import { useAuth } from "../auth/AuthContext.js";
@@ -50,6 +60,12 @@ const LoginPage = () => {
             <Button type="submit" fullWidth loading={form.submitting}>
               Войти
             </Button>
+            <Text ta="center" size="sm">
+              Нет аккаунта?{" "}
+              <Anchor component={Link} to={pageRoutes.signup()}>
+                Регистрация
+              </Anchor>
+            </Text>
           </Stack>
         </form>
       </Paper>

@@ -33,6 +33,12 @@ const init = async (socket) => {
     },
   });
 
+  authStore.subscribe((state, previous) => {
+    if (previous.user && !state.user) {
+      queryClient.clear();
+    }
+  });
+
   const cache = createChatCache(queryClient);
   const uiStore = createUiStore();
   const events = createChatEvents(cache, uiStore);

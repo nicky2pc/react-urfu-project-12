@@ -1,30 +1,40 @@
-import { MantineProvider } from "@mantine/core";
+import { AppShell, MantineProvider } from "@mantine/core";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import "@mantine/core/styles.css";
 
-import ChannelModal from "./modals/ChannelModal.jsx";
-import PrivateRoute from "./PrivateRoute.jsx";
 import ChatPage from "../pages/ChatPage.jsx";
 import LoginPage from "../pages/LoginPage.jsx";
 import NotFoundPage from "../pages/NotFoundPage.jsx";
+import SignupPage from "../pages/SignupPage.jsx";
 import { pageRoutes } from "../routes.js";
+import Header from "./Header.jsx";
+import ChannelModal from "./modals/ChannelModal.jsx";
+import PrivateRoute from "./PrivateRoute.jsx";
 
 const App = () => (
   <MantineProvider>
     <BrowserRouter>
-      <Routes>
-        <Route
-          path={pageRoutes.root()}
-          element={
-            <PrivateRoute>
-              <ChatPage />
-            </PrivateRoute>
-          }
-        />
-        <Route path={pageRoutes.login()} element={<LoginPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      <AppShell header={{ height: 60 }}>
+        <AppShell.Header>
+          <Header />
+        </AppShell.Header>
+        <AppShell.Main>
+          <Routes>
+            <Route
+              path={pageRoutes.root()}
+              element={
+                <PrivateRoute>
+                  <ChatPage />
+                </PrivateRoute>
+              }
+            />
+            <Route path={pageRoutes.login()} element={<LoginPage />} />
+            <Route path={pageRoutes.signup()} element={<SignupPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </AppShell.Main>
+      </AppShell>
     </BrowserRouter>
     <ChannelModal />
   </MantineProvider>

@@ -4,20 +4,22 @@ import { useChannels, useMessages } from "../chat/ChatContext.js";
 import ChannelsList from "../components/ChannelsList.jsx";
 import MessagesBox from "../components/MessagesBox.jsx";
 
+const pageHeight = "calc(100dvh - var(--app-shell-header-height))";
+
 const ChatPage = () => {
   const channels = useChannels();
   const messages = useMessages();
 
   if (channels.isPending || messages.isPending) {
     return (
-      <Center h="100dvh">
+      <Center h={pageHeight}>
         <Loader />
       </Center>
     );
   }
 
   return (
-    <Paper h="100dvh" radius={0}>
+    <Paper h={pageHeight} radius={0}>
       <Flex h="100%">
         <Paper w={240} withBorder radius={0} py="sm">
           <ChannelsList />

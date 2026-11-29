@@ -10,6 +10,7 @@ const createAuthApi = (store, http) => {
     store,
     getToken: () => store.getState().user?.token,
     logIn: (credentials) => enter(apiRoutes.login(), credentials),
+    signUp: (credentials) => enter(apiRoutes.signup(), credentials),
     logOut: () => store.getState().clearUser(),
   };
 };
