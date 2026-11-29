@@ -1,18 +1,45 @@
-import createHttpClient from "./api/createHttpClient.js";
+import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+import createHttpClient, { HttpError } from "./api/createHttpClient.js";
 import { AuthContext } from "./auth/AuthContext.js";
 import createAuthApi from "./auth/createAuthApi.js";
 import createAuthStore from "./auth/createAuthStore.js";
+import { ChatContext } from "./chat/ChatContext.js";
+import createChatApi from "./chat/createChatApi.js";
+import createUiStore from "./chat/createUiStore.js";
 import App from "./components/App.jsx";
+
+const isUnauthorized = (error) => error instanceof HttpError && error.status === 401;
 
 const init = async () => {
   const authStore = createAuthStore();
   const http = createHttpClient(() => authStore.getState().user?.token);
   const authApi = createAuthApi(authStore, http);
+  const chat = { api: createChatApi(http), uiStore: createUiStore() };
+
+  const queryClient = new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error) => {
+        if (isUnauthorized(error)) {
+          authApi.logOut();
+        }
+      },
+    }),
+    defaultOptions: {
+      queries: {
+        retry: (failureCount, error) => !isUnauthorized(error) && failureCount < 3,
+      },
+    },
+  });
 
   return (
-    <AuthContext.Provider value={authApi}>
-      <App />
-    </AuthContext.Provider>
+    <QueryClientProvider client={queryClient}>
+      <AuthContext.Provider value={authApi}>
+        <ChatContext.Provider value={chat}>
+          <App />
+        </ChatContext.Provider>
+      </AuthContext.Provider>
+    </QueryClientProvider>
   );
 };
 
