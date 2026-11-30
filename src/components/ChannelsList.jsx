@@ -19,7 +19,10 @@ const ChannelButton = ({ channel, active }) => {
       onClick={() => setCurrentChannel(channel.id)}
     >
       <Text truncate inherit>
-        {t("chat.channelName", { name: channel.name })}
+        <Text span inherit mr={4}>
+          #
+        </Text>
+        {channel.name}
       </Text>
     </Button>
   );
